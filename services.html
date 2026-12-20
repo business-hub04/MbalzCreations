@@ -28,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    
     .sticky-wrapper { position: sticky; top: 0; z-index: 1000; width: 100%; }
 
     header {
@@ -36,17 +35,16 @@
       justify-content: space-between; align-items: center; min-height: 70px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     }
-    
+
     .header-icon { background: none; border: none; font-size: 1.2rem; color: var(--text-main); cursor: pointer; }
     .brand-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--text-main); }
-    
+
     .promo-banner {
       background-color: var(--pink-promo); color: #fff; text-align: center;
       padding: 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    
     .side-menu {
       position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
       background: var(--white); z-index: 2000; transition: 0.4s ease;
@@ -59,7 +57,6 @@
     .menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: none; z-index: 1500; }
     .menu-overlay.active { display: block; }
 
-    
     .container { padding: 40px 5%; max-width: 1200px; margin: auto; }
     h2 { font-family: 'Playfair Display', serif; margin-bottom: 20px; color: var(--text-main); }
 
@@ -89,7 +86,7 @@
       justify-content: space-between;
     }
 
-    .service-card:hover { transform: scale(1.05); }
+    .service-card:hover { transform: scale(1.03); }
 
     .popular {
       position: absolute;
@@ -105,8 +102,10 @@
 
     .service-card h3 { color: #555; margin-top: 10px; }
     .service-card h4 { color: var(--pink-dark); margin-bottom: 1rem; font-size: 1.2rem; }
-    .service-card ul { list-style: none; margin-bottom: 1.5rem; font-size: 0.95rem; color: #666; }
+    .service-card ul { list-style: none; margin-bottom: 1.5rem; font-size: 0.95rem; color: #666; text-align: left; }
     .service-card li { margin-bottom: 8px; }
+
+    .card-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .book-btn {
       padding: 12px;
@@ -117,10 +116,23 @@
       font-weight: bold;
       cursor: pointer;
       transition: 0.3s;
+      text-decoration: none;
+      font-size: 0.95rem;
     }
     .book-btn:hover { background-color: #218838; }
 
-    
+    .demo-link {
+      padding: 9px 12px;
+      border: 1.5px solid var(--pink-dark);
+      color: var(--pink-dark);
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .demo-link:hover { background: var(--secondary); }
+
     .modal {
       display: none;
       position: fixed;
@@ -132,8 +144,12 @@
     }
     .modal-content { background: white; padding: 2rem; border-radius: 15px; width: 90%; max-width: 400px; text-align: left; }
     .modal-content h3 { margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
-    .modal-content input, .modal-content textarea {
+    .modal-content input, .modal-content select, .modal-content textarea {
       width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ddd; outline: none;
+    }
+    .modal-submit {
+      width: 100%; padding: 12px; background: #28a745; color: #fff; border: none;
+      border-radius: 25px; font-weight: 700; cursor: pointer;
     }
 
     .whatsapp-float {
@@ -171,13 +187,13 @@
       <button class="header-icon" onclick="location.href='cart.html'"><i class="fas fa-shopping-bag"></i></button>
     </div>
   </header>
-
+  <div class="promo-banner">New: Special Occasion Digital Invitations From R1,450</div>
+</div>
 
 <div class="container">
   <h2>Our Services 🌸</h2>
   <div class="services-wrapper">
     <div class="service-card">
-      <span class="popular">MOST POPULAR</span>
       <h3>Website Design</h3>
       <h4>From R4,000</h4>
       <ul>
@@ -186,9 +202,41 @@
         <li><i class="fas fa-check" style="color: #28a745;"></i> Modern Layout</li>
         <li><i class="fas fa-check" style="color: #28a745;"></i> Hosting Setup</li>
         <li><i class="fas fa-check" style="color: #28a745;"></i> Domain Registration</li>
-
       </ul>
-      <button class="book-btn" onclick="openModal('Website Design')">Book Service</button>
+      <div class="card-actions">
+        <button class="book-btn" onclick="openModal('Website Design')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <h3>Special Occasion Digital Invitations — Basic</h3>
+      <h4>R1,200</h4>
+      <ul>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Custom shareable link</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> 3D wax-sealed envelope &amp; custom portrait</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Background music with play/pause toggle</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Live countdown &amp; venue map pins</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Standard RSVP flow</li>
+      </ul>
+      <div class="card-actions">
+        <button class="book-btn" onclick="openModal('Special Occasion Digital Invitations', 'Basic — R1,800')">Book Invite</button>
+        </div>
+    </div>
+
+    <div class="service-card">
+      <span class="popular">BEST VALUE</span>
+      <h3>Special Occasion Digital Invitations — Standard</h3>
+      <h4>R2,000</h4>
+      <ul>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Everything in Basic Package</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Custom .co.za link</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Story timeline &amp; dress code colour palette</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Smart +1 RSVP &amp; dietary notes</li>
+        <li><i class="fas fa-check" style="color: #28a745;"></i> Instant VIP table pass &amp; seating tracker </li>
+      </ul>
+      <div class="card-actions">
+        <button class="book-btn" onclick="openModal('Special Occasion Digital Invitations', 'Standard — R2,000')">Book Invite</button>
+        </div>
     </div>
   </div>
 </div>
@@ -197,10 +245,14 @@
   <div class="modal-content">
     <h3>Book Service</h3>
     <input type="text" id="serviceName" readonly style="background: #f9f9f9;">
+    <select id="packageTier" style="display: none;">
+      <option value="Basic — R1,200">Basic — R1,200</option>
+      <option value="Standard — R2,000">Standard — R2,000</option>
+    </select>
     <input type="text" id="cusName" placeholder="Your Name">
     <input type="tel" id="cusPhone" placeholder="Phone Number">
-    <textarea id="cusMsg" placeholder="Any specific requirements?"></textarea>
-    <button onclick="sendWhatsApp()">Submit Booking</button>
+    <textarea id="cusMsg" placeholder="Occasion (wedding, birthday, valentine's day, anniversary, baby shower etc.), date, song choice, or notes?"></textarea>
+    <button class="modal-submit" onclick="sendWhatsApp()">Submit Booking</button>
   </div>
 </div>
 
@@ -214,19 +266,31 @@ function toggleMenu() {
   document.getElementById('menuOverlay').classList.toggle('active');
 }
 
-function openModal(service) {
+function openModal(service, tier = '') {
   document.getElementById("bookingModal").style.display = "flex";
   document.getElementById("serviceName").value = service;
+
+  const tierSelect = document.getElementById("packageTier");
+  if (service === 'Special Occasion Digital Invitations') {
+    tierSelect.style.display = 'block';
+    if (tier) tierSelect.value = tier;
+  } else {
+    tierSelect.style.display = 'none';
+  }
 }
 
 function sendWhatsApp() {
   const service = document.getElementById("serviceName").value;
+  const tier = document.getElementById("packageTier").value;
   const name = document.getElementById("cusName").value;
+  const phone = document.getElementById("cusPhone").value;
   const msg = document.getElementById("cusMsg").value;
-  
-  if(!name) return alert("Please enter your name.");
-  
-  const text = `Hello! My name is ${name}. I would like to book the ${service} service. ${msg}`;
+
+  if (!name) return alert("Please enter your name.");
+
+  const packageLine = service === 'Special Occasion Digital Invitations' ? ` (${tier})` : '';
+  const phoneLine = phone ? ` Phone: ${phone}.` : '';
+  const text = `Hello! My name is ${name}. I would like to book the ${service}${packageLine} service.${phoneLine} ${msg}`.trim();
   const url = `https://wa.me/27813198929?text=${encodeURIComponent(text)}`;
   window.open(url, "_blank");
 }
