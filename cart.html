@@ -26,11 +26,11 @@
       --border-light: #ffe4e1;
     }
 
-    /* --- GENERAL RESET --- */
+  
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Open Sans', sans-serif; }
     body { background-color: var(--secondary); color: #333; scroll-behavior: smooth; }
 
-    /* --- STICKY TOP SECTION --- */
+    
     .sticky-wrapper { position: sticky; top: 0; z-index: 1000; width: 100%; }
 
     header {
@@ -44,7 +44,7 @@
       padding: 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
     }
 
-    /* --- CHECKOUT LAYOUT --- */
+    
     .container { padding: 40px 5%; max-width: 1100px; margin: auto; }
     .checkout-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; }
 
@@ -55,14 +55,14 @@
     }
     h3 { margin-bottom: 20px; font-size: 1.1rem; color: var(--text-main); border-bottom: 1px solid #eee; padding-bottom: 10px; }
 
-    /* --- FORM STYLING --- */
+    
     input, select {
       width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd;
       border-radius: 8px; outline: none; font-size: 0.9rem;
     }
     label { font-size: 0.8rem; color: #666; margin-bottom: 5px; display: block; }
 
-    /* --- CART ITEMS --- */
+    
     .cart-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 15px 0; border-bottom: 1px solid #f9f9f9;
@@ -75,7 +75,7 @@
     }
     .delete-item { background: none; border: none; color: #ff4d4d; cursor: pointer; margin-left: 10px; }
 
-    /* --- TOTALS --- */
+  
     .summary-line { display: flex; justify-content: space-between; margin: 10px 0; font-size: 0.95rem; }
     .total-line { 
       display: flex; justify-content: space-between; font-weight: bold; 
@@ -94,7 +94,7 @@
       width: 100%; border-radius: 10px; cursor: pointer; margin-top: 15px;
     }
 
-    /* --- CLEAR MODAL --- */
+    
     .modal {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000;
@@ -104,7 +104,7 @@
     .modal-btns { display: flex; gap: 10px; margin-top: 20px; }
     .m-btn { flex: 1; padding: 10px; border-radius: 8px; border: none; cursor: pointer; }
 
-    /* --- MOBILE RESPONSIVE --- */
+    
     @media (max-width: 850px) {
       .checkout-grid { grid-template-columns: 1fr; }
       .container { padding: 20px 5%; }
@@ -234,7 +234,7 @@
     const s = document.getElementById('ship-sel');
     let sVal = parseInt(s.value);
     
-    // FREE SHIPPING LOGIC: If spend > 1000
+    
     if (sub >= 1000) {
       sVal = 0;
       document.getElementById('ship-val').innerHTML = '<span style="color:green;">FREE</span>';
@@ -272,7 +272,7 @@
       total_price: document.getElementById('final-total').innerText
     };
 
-    // Email notification before redirecting to PayFast
+    
     emailjs.send('service_h5anh9n', 'template_pj7p0mj', params).then(() => { 
       f.submit(); 
     });
